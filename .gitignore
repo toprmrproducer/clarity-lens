@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+node_modules.nosync/
+
+# build output
+dist/
+.astro/
+
+# environment
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+
+# netlify
+.netlify/
+node_modules
