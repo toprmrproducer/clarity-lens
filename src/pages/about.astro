@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="About ClarityLens"
+	description="ClarityLens is a single-purpose, privacy-first tool that enlarges photos 2x-4x using real AI super-resolution, entirely in your browser."
+	canonicalPath="/about"
+>
+	<section class="mx-auto max-w-2xl">
+		<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">About ClarityLens</h1>
+
+		<div class="mt-6 space-y-5 text-base leading-relaxed" style="color:#5C4F3D;">
+			<p>
+				ClarityLens does one thing, and does it well: it enlarges a photo
+				2x, 3x, or 4x using real AI super-resolution. No account, no
+				upload to a server, no watermark, no catch.
+			</p>
+			<p>
+				We built it as a single-purpose tool on purpose. Instead of
+				bundling dozens of unrelated utilities into one bloated app,
+				ClarityLens focuses entirely on one job &mdash; photo upscaling
+				&mdash; so it can do that job faster, cleaner, and more reliably
+				than a generic do-everything converter.
+			</p>
+			<p>
+				Under the hood, ClarityLens uses
+				<strong style="color:#2B2013;">ESRGAN</strong>, a super-resolution
+				neural network, running via
+				<strong style="color:#2B2013;">TensorFlow.js</strong> and WebGL
+				directly inside your browser tab. Rather than stretching existing
+				pixels like a simple resize, the model reconstructs plausible
+				detail &mdash; sharper edges, cleaner textures &mdash; entirely on
+				your own device. Your photo is never uploaded, transmitted, or
+				stored anywhere.
+			</p>
+			<p>
+				The first run downloads a small model file, then every image after
+				that is processed locally. Larger images and higher scale factors
+				take longer, since the model works through the picture in patches.
+			</p>
+			<p>
+				ClarityLens is free to use and supported by tasteful,
+				non-intrusive advertising.
+			</p>
+		</div>
+	</section>
+</Layout>

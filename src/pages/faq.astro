@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+	{
+		q: 'Is ClarityLens really free?',
+		a: 'Yes. ClarityLens is completely free to use, supported by lightweight advertising rather than subscriptions or paywalls.',
+	},
+	{
+		q: 'Are my photos uploaded to a server?',
+		a: 'No. Every upscale happens locally in your browser using an on-device AI model (ESRGAN via TensorFlow.js and WebGL). Your photo is never sent anywhere.',
+	},
+	{
+		q: 'How is this different from just resizing an image?',
+		a: 'A resize stretches or interpolates existing pixels, which looks blurry at larger sizes. ClarityLens runs a real super-resolution neural network that reconstructs plausible detail, so edges and textures stay sharp.',
+	},
+	{
+		q: 'What image formats can I use?',
+		a: 'JPG, PNG, WebP, and other formats your browser can natively decode.',
+	},
+	{
+		q: 'What scale factors are available?',
+		a: '2x, 3x, or 4x. Higher scale factors take longer to process since the model works through more, and larger, image patches.',
+	},
+	{
+		q: 'Why did the upscale fail or seem stuck?',
+		a: 'The first click loads the AI model, which is a few megabytes and can take a moment on a slow connection. Very large source photos can also take longer to process. If it truly fails, try a smaller image or a lower scale factor.',
+	},
+	{
+		q: 'Does this work on mobile?',
+		a: 'Yes, ClarityLens works in modern mobile browsers with WebGL support, though upscaling is more memory- and CPU-intensive on phones, so very large photos or 4x scale may be slower.',
+	},
+	{
+		q: 'Do I need WebGL?',
+		a: 'Yes. AI upscaling needs GPU acceleration via WebGL to run at a usable speed. If your browser reports WebGL is unavailable, try a recent version of Chrome, Edge, Firefox, or Safari with hardware acceleration enabled.',
+	},
+];
+---
+
+<Layout
+	title="FAQ — ClarityLens"
+	description="Frequently asked questions about ClarityLens, the private browser-based AI photo upscaler."
+	canonicalPath="/faq"
+>
+	<section class="mx-auto max-w-2xl">
+		<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Frequently Asked Questions</h1>
+
+		<div class="mt-8 space-y-6">
+			{faqs.map((item) => (
+				<div class="rounded-xl p-5" style="background:#FFFFFF; border:1px solid #E8DFC8;">
+					<h2 class="text-base font-semibold" style="color:#2B2013;">{item.q}</h2>
+					<p class="mt-2 text-sm leading-relaxed" style="color:#5C4F3D;">{item.a}</p>
+				</div>
+			))}
+		</div>
+	</section>
+</Layout>
