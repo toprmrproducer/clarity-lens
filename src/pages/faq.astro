@@ -43,13 +43,13 @@ const faqs = [
 	canonicalPath="/faq"
 >
 	<section class="mx-auto max-w-2xl">
-		<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Frequently Asked Questions</h1>
+		<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Frequently Asked Questions</h1>
 
-		<div class="mt-8 space-y-6">
+		<div class="mt-8 space-y-5">
 			{faqs.map((item) => (
-				<div class="rounded-xl p-5" style="background:#FFFFFF; border:1px solid #E8DFC8;">
-					<h2 class="text-base font-semibold" style="color:#2B2013;">{item.q}</h2>
-					<p class="mt-2 text-sm leading-relaxed" style="color:#5C4F3D;">{item.a}</p>
+				<div class="rounded-2xl p-6" style="background:#faf8f3; border:1px solid #eae4d6;">
+					<h2 class="text-base font-bold" style="color:#221b10;">{item.q}</h2>
+					<p class="mt-2 text-[15px] leading-relaxed" style="color:#4a4234;">{item.a}</p>
 				</div>
 			))}
 		</div>

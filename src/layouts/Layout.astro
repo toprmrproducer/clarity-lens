@@ -33,46 +33,132 @@ const canonical = new URL(`${normalizedBase}${relativePath}`, siteUrl).toString(
 		<meta name="twitter:description" content={description} />
 		<meta name="generator" content={Astro.generator} />
 
+		<!-- Security headers (meta-level; GitHub Pages does not allow custom HTTP headers) -->
+		<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
+
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
 			rel="stylesheet"
 		/>
+
+		<style>
+			/* Ad slots reserve space but stay fully invisible until a real
+			   <ins class="adsbygoogle"> is dropped in. No dashed placeholder box. */
+			.ad-slot:empty {
+				min-height: 0 !important;
+				border: 0 !important;
+				background: none !important;
+			}
+			.ad-slot { line-height: 0; }
+			/* Three-column shell: skyscrapers sit in the empty gutters beside the
+			   hard-capped 820px content column. */
+			.page-shell {
+				display: flex;
+				justify-content: center;
+				align-items: flex-start;
+				gap: 40px;
+				width: 100%;
+			}
+			.ad-skyscraper {
+				position: sticky;
+				top: 120px;
+				width: 160px;
+				flex: 0 0 160px;
+			}
+		</style>
 	</head>
-	<body class="min-h-screen antialiased" style="background-color:#FAF6EC; color:#5C4F3D;">
-		<header class="border-b" style="border-color:#E8DFC8;">
-			<nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+	<body class="min-h-screen antialiased" style="background-color:#ffffff; color:#4a4234;">
+		<header class="border-b" style="border-color:#eae4d6;">
+			<nav class="mx-auto flex max-w-[820px] items-center justify-between px-6 py-5">
 				<a
 					href={normalizedBase}
-					class="text-xl font-semibold tracking-tight"
-					style="font-family:'Fraunces',serif; color:#2B2013;"
+					class="flex items-center gap-2 text-xl font-extrabold tracking-tight"
+					style="font-family:'Sora',sans-serif; color:#221b10;"
 				>
+					<span
+						class="inline-flex h-7 w-7 items-center justify-center rounded-lg"
+						style="background:#c9982e; color:#ffffff;"
+						aria-hidden="true"
+					>
+						<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<circle cx="11" cy="11" r="7" stroke-width="2"></circle>
+							<path stroke-linecap="round" stroke-width="2" d="M21 21l-4.3-4.3"></path>
+						</svg>
+					</span>
 					ClarityLens
 				</a>
-				<div class="hidden items-center gap-6 text-sm font-medium sm:flex" style="color:#5C4F3D;">
-					<a href={`${normalizedBase}about`} class="transition hover:opacity-70">About</a>
-					<a href={`${normalizedBase}faq`} class="transition hover:opacity-70">FAQ</a>
+				<div class="hidden items-center gap-7 text-[15px] font-semibold sm:flex" style="color:#4a4234;">
+					<a href={`${normalizedBase}about`} class="transition hover:text-[#c9982e]">About</a>
+					<a href={`${normalizedBase}faq`} class="transition hover:text-[#c9982e]">FAQ</a>
 				</div>
 			</nav>
 		</header>
 
-		<main class="mx-auto max-w-5xl px-6 py-14">
-			<slot />
-		</main>
+		<!-- Top leaderboard ad slot (below header, above content) -->
+		<div class="mx-auto max-w-[820px] px-6">
+			<div
+				class="ad-slot ad-leaderboard mx-auto mt-6"
+				data-ad-slot="leaderboard"
+				style="max-width:970px;min-height:0"
+			>
+				<!-- AdSense: paste responsive <ins class="adsbygoogle"> here -->
+			</div>
+		</div>
 
-		<footer class="mt-20 border-t" style="border-color:#E8DFC8;">
-			<div class="mx-auto max-w-5xl px-6 py-10 text-sm" style="color:#5C4F3D;">
-				<p>
+		<div class="page-shell px-6 pt-4">
+			<!-- Left skyscraper ad slot (empty gutter, >=1280px only) -->
+			<aside class="ad-skyscraper hidden xl:block">
+				<div
+					class="ad-slot"
+					data-ad-slot="skyscraper-left"
+					style="width:160px;min-height:0"
+				>
+					<!-- AdSense: paste vertical <ins class="adsbygoogle"> here -->
+				</div>
+			</aside>
+
+			<main class="mx-auto w-full max-w-[820px] pt-20 pb-28">
+				<slot />
+			</main>
+
+			<!-- Right skyscraper ad slot (empty gutter, >=1280px only) -->
+			<aside class="ad-skyscraper hidden xl:block">
+				<div
+					class="ad-slot"
+					data-ad-slot="skyscraper-right"
+					style="width:160px;min-height:0"
+				>
+					<!-- AdSense: paste vertical <ins class="adsbygoogle"> here -->
+				</div>
+			</aside>
+		</div>
+
+		<!-- Bottom in-article ad slot (above footer) -->
+		<div class="mx-auto max-w-[820px] px-6">
+			<div
+				class="ad-slot ad-in-article mx-auto mb-4"
+				data-ad-slot="in-article"
+				style="max-width:728px;min-height:0"
+			>
+				<!-- AdSense: paste in-article <ins class="adsbygoogle"> here -->
+			</div>
+		</div>
+
+		<footer class="mt-16 border-t" style="border-color:#eae4d6;">
+			<div class="mx-auto max-w-[820px] px-6 py-12 text-[15px]" style="color:#4a4234;">
+				<p style="color:#4a4234;">
 					Everything runs locally in your browser. Nothing you upload is ever
 					sent to a server.
 				</p>
-				<div class="mt-4 flex gap-6">
-					<a href={`${normalizedBase}about`} class="hover:opacity-70">About</a>
-					<a href={`${normalizedBase}privacy`} class="hover:opacity-70">Privacy Policy</a>
-					<a href={`${normalizedBase}faq`} class="hover:opacity-70">FAQ</a>
+				<div class="mt-5 flex gap-7 font-semibold">
+					<a href={`${normalizedBase}about`} class="transition hover:text-[#c9982e]">About</a>
+					<a href={`${normalizedBase}privacy`} class="transition hover:text-[#c9982e]">Privacy Policy</a>
+					<a href={`${normalizedBase}faq`} class="transition hover:text-[#c9982e]">FAQ</a>
 				</div>
-				<p class="mt-4" style="color:#8A7C64;">
+				<p class="mt-6 text-sm" style="color:#8a7e68;">
 					&copy; {new Date().getFullYear()} ClarityLens. All rights reserved.
 				</p>
 			</div>
